@@ -17,8 +17,7 @@ Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login_post'])->name('login.post');
 Route::get('/daftar', [AuthController::class, 'daftar'])->name('daftar');
 
-Route::post('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-Route::post('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 Route::post('/logout', [AuthController::class, 'index'])->name('logout');
 
 Route::get('/admin/users', [KategoriController::class, 'index'])->name('admin.kelolauser');

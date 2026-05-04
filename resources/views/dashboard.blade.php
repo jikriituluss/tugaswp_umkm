@@ -167,7 +167,7 @@
             <!-- Main Nav -->
             <nav class="flex-1 px-4 space-y-1">
                 <a class="flex items-center gap-3 px-3 py-2 bg-emerald-50 text-emerald-800 border-r-4 border-emerald-700 font-inter text-sm font-semibold cursor-pointer active:opacity-80 transition-all duration-300 hover:pl-2"
-                    href="{{ route('dashboard') }}">
+                    href="{{ route('admin.dashboard') }}">
                     <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
                     Dashboard
                 </a>
@@ -240,7 +240,7 @@
                 <div>
                     <h1 class="font-h2 text-h2 text-primary">Ringkasan Bisnis</h1>
                     <p class="font-body-md text-slate-500">Selamat datang <b
-                            class="text-primary">"{{ auth()->user()->name }}"</b>
+                            class="text-primary">{{ auth()->user()->name }}</b>
                         berikut performa UMKM hari ini.</p>
                         @csrf
                     <form action="{{ route('logout') }}" method="post">

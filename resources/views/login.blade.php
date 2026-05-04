@@ -161,8 +161,21 @@
             </div>
             <!-- Login Card -->
             <div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant tonal-layer-1">
+
+
+                @if ($errors->any())
+                    <div class="mb-md p-md bg-error-container text-error rounded-lg text-body-sm">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+                @if (session('error'))
+                    <div class="mb-md p-md bg-error-container text-error rounded-lg text-body-sm">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('login.post') }}" class="flex flex-col gap-lg">
-                @csrf
+                    @csrf
                     <!-- Email Field -->
                     <div class="flex flex-col gap-xs">
                         <label class="font-label-bold text-on-surface-variant" for="email">Alamat Email</label>
@@ -172,7 +185,8 @@
                                 data-icon="mail">mail</span>
                             <input
                                 class="w-full pl-12 pr-md py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface-container-lowest transition-all duration-200 outline-none"
-                                id="email" placeholder="nama@perusahaan.com" required="" type="email" />
+                                id="email" name="email" value="{{ old('email') }}"
+                                placeholder="nama@perusahaan.com" required="" type="email" />
                         </div>
                     </div>
                     <!-- Password Field -->
@@ -199,7 +213,7 @@
                     <!-- CTA Button -->
                     <button
                         class="w-full bg-primary text-on-primary font-button py-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-sm"
-                        type="submit" formaction="{{ route('dashboard') }}">
+                        type="submit">
                         Masuk sebagai Mitra
                         <span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
                     </button>
